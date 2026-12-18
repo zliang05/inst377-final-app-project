@@ -1,21 +1,21 @@
 {
-  "name": "inst377-week13-sampleapp-fa26",
+  "name": "mealmate",
   "version": "1.0.0",
-  "description": "Week 13 Sample app for Vercel Deployment",
-  "homepage": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26#readme",
+  "description": "A recipe finder and meal planning application",
+  "homepage": "https://github.com/zliang05/inst377-final-app-project#readme",
   "bugs": {
-    "url": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26/issues"
+    "url": "https://github.com/zliang05/inst377-final-app-project/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anmoldash98/inst377-week13-sampleapp-fa26.git"
+    "url": "https://github.com/zliang05/inst377-final-app-project.git"
   },
   "license": "ISC",
-  "author": "Anmol Dash",
+  "author": "Zishun Liang",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "start": "nodemon -e '*'",
+    "start": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {

@@ -1,0 +1,42 @@
+<head>
+    <title>MealMate - Recipes</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="recipes.js" defer></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>MealMate</h1>
+            <div class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="recipes.html">Recipes</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <h2>Find Your Next Favorite Meal</h2>
+            <p>Discover recipes and plan your meals</p>
+        </section>
+        <section class="search-section">
+            <h2>Find Recipes</h2>
+            <form id="searchForm">
+                <input type="text" id="searchInput" placeholder="Search for a recipe" required>
+                <button type="submit">Search</button>
+            </form>
+        </section>
+        <section>
+            <h2>Recipe Results</h2>
+            <div id="recipeResults"></div>
+        </section>
+        <section id="recipeDetails">
+            <h2>Recipe Details</h2>
+            <div id="detailsContent"></div>
+        </section>
+        <section>
+            <h2>Saved Recipes</h2>
+            <div id="savedRecipes"></div>
+        </section>
+    </main>
+</body>

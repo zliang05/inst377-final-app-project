@@ -17,13 +17,11 @@ const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
 app.get('/', (req, res) => {
-  res.sendFile('public/Customers.html', { root: __dirname });
+  res.sendFile('public/home.html', { root: __dirname });
 });
 
-app.get('/customers', async (req, res) => {
-  console.log('Attempting to get all Customers');
-
-  const { data, error } = await supabase.from('customer').select();
+app.get('/recipes', async (req, res) => {
+  const { data, error } = await supabase.from('recipes').select();
 
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
@@ -37,31 +35,30 @@ app.get('/customers', async (req, res) => {
   }
 });
 
-app.post('/customer', async (req, res) => {
-  console.log('Attempting to add Customer');
-  console.log(`Request: ${JSON.stringify(req.body)}`);
+app.get('/api/search/:query', async (req, res) => {
+  const searchQuery = req.params.query;
+  const response = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(searchQuery)}`);
+  const result = await response.json();
 
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const state = req.body.state;
+  res.json(result.meals || []);
 
-  if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
-    res.statusCode = 400;
-    res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
-    });
-    return;
-  }
+});
+
+app.post('/api/recipes', async (req, res) => {
+  const mealId = req.body.mealId;
+  const mealName = req.body.mealName;
+  const mealImage = req.body.mealImage;
+  const instructions= req.body.instructions;
 
   const { data, error } = await supabase
-    .from('customer')
+    .from('recipes')
     .insert([
       {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_state: state,
-      },
+        meal_id: mealId, 
+        meal_name: mealName,
+        meal_image: mealImage,
+        instructions: instructions
+      }
     ])
     .select();
 
@@ -73,6 +70,31 @@ app.post('/customer', async (req, res) => {
     });
   } else {
     console.log(`Saved Data: ${JSON.stringify(data)}`);
+    res.json(data);
+  }
+});
+
+app.get('/meal-plans', async (req, res) => {
+  const {data, error} = await supabase.from('meal_plans').select();
+
+  if (error) {
+    res.status(500).json({message: error.message});
+  } else {
+    res.json(data);
+  }
+});
+
+app.post('/meal-plans', async (req, res) => {
+  const {mealId, mealName, plannedDate} = req.body;
+  const {data, error} = await supabase.from('meal_plans').insert([{
+    meal_id: mealId,
+    meal_name: mealName,
+    planned_date: plannedDate
+  }]).select();
+
+  if (error) {
+    res.status(500).json({message: error.message});
+  } else {
     res.json(data);
   }
 });
